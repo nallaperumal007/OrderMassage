@@ -5,6 +5,8 @@ use App\Http\Controllers\admin\LoginController as AdminLoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\OrderController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -23,7 +25,11 @@ Route::group(['prefix' => 'account'], function(){
     // Authenticate middleware
     Route::group(['middleware' => 'auth'], function(){
         Route::get('dashboard',[DashboardController::class,'index'])->name('account.dashboard');
-        Route::get('logout',[LoginController::class,'logout'])->name('account.logout');        
+        Route::get('logout',[LoginController::class,'logout'])->name('account.logout'); 
+           Route::get('orders/create', [OrderController::class, 'create'])->name('account.orders.create');
+        Route::post('orders/store', [OrderController::class, 'store'])->name('account.orders.store');
+        Route::get('orders/index', [OrderController::class, 'index'])->name('account.orders.index');
+
     });
 
 });
